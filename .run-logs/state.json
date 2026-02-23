@@ -1,0 +1,19 @@
+﻿{
+    "createdAt":  "2026-02-23T23:12:40",
+    "apiPort":  5026,
+    "webPort":  4200,
+    "publicUrl":  "https://uncurious-malika-unculturable.ngrok-free.dev",
+    "processes":  {
+                      "apiPid":  null,
+                      "webPid":  null,
+                      "ngrokPid":  16424
+                  },
+    "logs":  {
+                 "apiOut":  "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\.run-logs\\api.out.log",
+                 "apiErr":  "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\.run-logs\\api.err.log",
+                 "webOut":  "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\.run-logs\\web.out.log",
+                 "webErr":  "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\.run-logs\\web.err.log",
+                 "ngrokOut":  "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\.run-logs\\ngrok.out.log",
+                 "ngrokErr":  "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\.run-logs\\ngrok.err.log"
+             }
+}

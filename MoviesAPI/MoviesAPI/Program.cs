@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -35,8 +36,8 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddHttpContextAccessor();
 
-builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer("name=DefaultConnection",
-    sqlServer => sqlServer.UseNetTopologySuite()));
+builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite("name=DefaultConnection",
+    sqlite => sqlite.UseNetTopologySuite()));
 
 builder.Services.AddSingleton<GeometryFactory>(NtsGeometryServices.Instance.CreateGeometryFactory(srid: 4326));
 
@@ -46,7 +47,7 @@ builder.Services.AddSingleton(provider => new MapperConfiguration(config =>
     config.AddProfile(new AutoMapperProfiles(geometryFactory));
 }).CreateMapper());
 
-builder.Services.AddTransient<IFileStorage, AzureFileStorage>();
+builder.Services.AddTransient<IFileStorage, LocalFileStorage>();
 builder.Services.AddTransient<IUsersService, UsersService>();
 
 builder.Services.AddIdentityCore<IdentityUser>()
@@ -78,6 +79,11 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
+
 // Configure the HTTP request pipeline.
 app.UseSwagger(); 
 app.UseSwaggerUI();
@@ -90,8 +96,15 @@ app.UseCors();
 
 app.UseOutputCache();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    dbContext.Database.EnsureCreated();
+}
 
 app.Run();

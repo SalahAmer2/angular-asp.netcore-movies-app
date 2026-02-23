@@ -4,12 +4,10 @@ namespace MoviesAPI.Services
     public class LocalFileStorage : IFileStorage
     {
         private readonly IWebHostEnvironment env;
-        private readonly IHttpContextAccessor httpContextAccessor;
 
-        public LocalFileStorage(IWebHostEnvironment env, IHttpContextAccessor httpContextAccessor)
+        public LocalFileStorage(IWebHostEnvironment env)
         {
             this.env = env;
-            this.httpContextAccessor = httpContextAccessor;
         }
 
         public Task Delete(string? route, string container)
@@ -49,10 +47,8 @@ namespace MoviesAPI.Services
                 await File.WriteAllBytesAsync(route, content);
             }
 
-            var request = httpContextAccessor.HttpContext!.Request;
-            var url = $"{request.Scheme}://{request.Host}";
-            var fileURL = Path.Combine(url, container, fileName).Replace("\\", "/");
-            return fileURL;
+            var fileURL = Path.Combine(container, fileName).Replace("\\", "/");
+            return $"/{fileURL}";
         }
     }
 }
