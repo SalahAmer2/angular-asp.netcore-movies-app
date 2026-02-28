@@ -1,0 +1,65 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (44ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5026
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Module 7 - Security (using End for deployment)\End Angular 19 and ASP.NET Core 9 Project\MoviesAPI\MoviesAPI
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (28ms) [Parameters=[@__today_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "m"."Id", "m"."Title", "m"."Trailer", "m"."ReleaseDate", "m"."Poster"
+      FROM "Movies" AS "m"
+      WHERE "m"."ReleaseDate" > @__today_0
+      ORDER BY "m"."ReleaseDate"
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "m"."Id", "m"."Title", "m"."Trailer", "m"."ReleaseDate", "m"."Poster"
+      FROM "Movies" AS "m"
+      WHERE "m"."Id" IN (
+          SELECT "m0"."MovieId"
+          FROM "MoviesTheaters" AS "m0"
+          WHERE "m"."Id" = "m0"."MovieId"
+      )
+      ORDER BY "m"."ReleaseDate"
+      LIMIT @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__today_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "m"."Id", "m"."Title", "m"."Trailer", "m"."ReleaseDate", "m"."Poster"
+      FROM "Movies" AS "m"
+      WHERE "m"."ReleaseDate" > @__today_0
+      ORDER BY "m"."ReleaseDate"
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "m"."Id", "m"."Title", "m"."Trailer", "m"."ReleaseDate", "m"."Poster"
+      FROM "Movies" AS "m"
+      WHERE "m"."Id" IN (
+          SELECT "m0"."MovieId"
+          FROM "MoviesTheaters" AS "m0"
+          WHERE "m"."Id" = "m0"."MovieId"
+      )
+      ORDER BY "m"."ReleaseDate"
+      LIMIT @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "g"."Id", "g"."Name"
+      FROM "Genres" AS "g"
+      ORDER BY "g"."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM "Movies" AS "m"
+warn: Microsoft.EntityFrameworkCore.Query[10102]
+      The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+warn: Microsoft.EntityFrameworkCore.Query[10102]
+      The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "m"."Id", "m"."Title", "m"."Trailer", "m"."ReleaseDate", "m"."Poster"
+      FROM "Movies" AS "m"
+      LIMIT @__p_1 OFFSET @__p_0

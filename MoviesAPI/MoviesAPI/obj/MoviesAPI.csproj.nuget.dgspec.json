@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj": {}
+    "D:\\Editable Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj": {}
   },
   "projects": {
-    "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj": {
+    "D:\\Editable Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj",
+        "projectUniqueName": "D:\\Editable Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj",
         "projectName": "MoviesAPI",
-        "projectPath": "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj",
+        "projectPath": "D:\\Editable Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj",
         "packagesPath": "C:\\Users\\Electronica Care\\.nuget\\packages\\",
-        "outputPath": "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\obj\\",
+        "outputPath": "D:\\Editable Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

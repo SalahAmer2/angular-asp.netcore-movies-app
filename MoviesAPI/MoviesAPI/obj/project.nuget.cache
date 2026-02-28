@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "JU3ofRZQhUI=",
+  "dgSpecHash": "ftW5hhElpjE=",
   "success": true,
-  "projectFilePath": "D:\\Module 7 - Security (using End for deployment)\\End Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj",
+  "projectFilePath": "D:\\Editable Angular 19 and ASP.NET Core 9 Project\\MoviesAPI\\MoviesAPI\\MoviesAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Electronica Care\\.nuget\\packages\\automapper\\13.0.1\\automapper.13.0.1.nupkg.sha512",
     "C:\\Users\\Electronica Care\\.nuget\\packages\\azure.core\\1.41.0\\azure.core.1.41.0.nupkg.sha512",

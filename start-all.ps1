@@ -166,8 +166,8 @@ if (Test-PortListening -Port $ApiPort) {
 else {
     $apiProcess = Start-ManagedProcess `
         -Name "API" `
-        -FilePath "dotnet" `
-        -Arguments @("run", "--no-launch-profile", "--urls", "http://localhost:$ApiPort") `
+        -FilePath "cmd.exe" `
+        -Arguments @("/c", "set ASPNETCORE_ENVIRONMENT=Development&& dotnet run --no-launch-profile --urls http://localhost:$ApiPort") `
         -WorkingDirectory $apiProject `
         -StdOutLog $apiOutLog `
         -StdErrLog $apiErrLog
